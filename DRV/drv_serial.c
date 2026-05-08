@@ -173,20 +173,30 @@ void Serial_ParseCommand(void)
 		// 格式1：判断是否收到 "kp=数字" 格式的指令
 		if (sscanf(Serial_RxPacket, "kp=%f", &temp_val) == 1)
 		{
-			pid_params_yaw.kp = temp_val; // 把解析出来的数字赋给你的底层变量
+			gimbal.pid_yaw_speed.kp = temp_val; // 把解析出来的数字赋给你的底层变量
 			Serial_Printf("Success! Kp is set to: %.3f\r\n", pid_params_yaw.kp);
 		}
 		// 格式2：判断是否收到 "ki=数字" 格式的指令
 		else if (sscanf(Serial_RxPacket, "ki=%f", &temp_val) == 1)
 		{
-			pid_params_yaw.ki = temp_val;
+			gimbal.pid_yaw_speed.ki = temp_val;
 			Serial_Printf("Success! Ki is set to: %.3f\r\n", pid_params_yaw.ki);
 		}
 		// 可以无限往下加 else if 来匹配更多的参数名称...
 		else if (sscanf(Serial_RxPacket, "kd=%f", &temp_val) == 1)
 		{
-			pid_params_yaw.kd = temp_val;
+			gimbal.pid_yaw_speed.kd = temp_val;
 			Serial_Printf("Success! Kd is set to: %.3f\r\n", pid_params_yaw.kd);
+		}
+			else if (sscanf(Serial_RxPacket, "angel_kp=%f", &temp_val) == 1)
+		{
+			gimbal.pid_yaw_angle.kp = temp_val;
+			Serial_Printf("Success! angel_Kp is set to: %.3f\r\n", pid_params_yaw.kd);
+		}
+		else if (sscanf(Serial_RxPacket, "angel_kd=%f", &temp_val) == 1)
+		{
+			gimbal.pid_yaw_angle.kd = temp_val;
+			Serial_Printf("Success! angel_Kd is set to: %.3f\r\n", pid_params_yaw.kd);
 		}
 		else 
 		{
@@ -197,4 +207,3 @@ void Serial_ParseCommand(void)
 		Serial_RxCompleteFlag = 0; 
 	}
 }
-

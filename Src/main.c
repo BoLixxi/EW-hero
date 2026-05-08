@@ -144,7 +144,7 @@ int main(void)
 			if(chassis_flag==1)
 			{
 				chassis_flag=0;
-				Chassis_Task();
+//				Chassis_Task();
 				Gimbal_Task();
 				Serial_ParseCommand();
 //				CAN_cmd_gimbal(2000,0,0,0);

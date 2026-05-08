@@ -333,7 +333,7 @@ uint32_t HAL_GetTickPrio(void)
 {
   return uwTickPrio;
 }
-
+  
 /**
   * @brief Set new tick Freq.
   * @retval Status
